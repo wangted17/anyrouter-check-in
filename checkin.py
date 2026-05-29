@@ -81,7 +81,6 @@ async def get_waf_cookies_with_playwright(account_name: str, login_url: str, req
 				args=[
 					'--disable-blink-features=AutomationControlled',
 					'--disable-dev-shm-usage',
-					'--disable-web-security',
 					'--disable-features=VizDisplayCompositor',
 					'--no-sandbox',
 				],
@@ -318,7 +317,7 @@ async def check_in_account(account: AccountConfig, account_index: int, app_confi
 		print(f'[FAILED] {account_name}: Error occurred during check-in process - {str(e)[:50]}...')
 		return False, None, None
 	finally:
-		client.close()
+		client.close()  # noqa: ASYNC212
 
 
 async def main():
