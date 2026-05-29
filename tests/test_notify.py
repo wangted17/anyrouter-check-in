@@ -55,7 +55,7 @@ def test_send_pushplus(mock_post, notification_kit):
 def test_send_dingtalk(mock_post, notification_kit):
 	notification_kit.send_dingtalk('测试标题', '测试内容')
 
-	expected_webhook = 'https://oapi.dingtalk.com/robot/send?access_token=fbcd45f32f17dea5c762e82644c7f28945075e0b4d22953c8eebe064b106a96f'
+	expected_webhook = os.getenv('DINGDING_WEBHOOK', 'https://oapi.dingtalk.com/robot/send?access_token=test_token')
 	expected_data = {'msgtype': 'text', 'text': {'content': '测试标题\n测试内容'}}
 
 	mock_post.assert_called_once_with(expected_webhook, json=expected_data)
@@ -86,10 +86,11 @@ def test_send_gotify(mock_client_class, notification_kit):
 
 	notification_kit.send_gotify('测试标题', '测试内容')
 
-	expected_url = 'https://gotify.example.com/message?token=test_token'
+	expected_url = 'https://gotify.example.com/message'
 	expected_data = {'title': '测试标题', 'message': '测试内容', 'priority': 9}
+	expected_headers = {'X-Gotify-Key': 'test_token'}
 
-	mock_client_instance.post.assert_called_once_with(expected_url, json=expected_data)
+	mock_client_instance.post.assert_called_once_with(expected_url, json=expected_data, headers=expected_headers)
 
 
 def test_missing_config():

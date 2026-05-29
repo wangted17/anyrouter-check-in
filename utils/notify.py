@@ -52,7 +52,7 @@ class NotificationKit:
 
 		data = {'token': self.pushplus_token, 'title': title, 'content': content, 'template': 'html'}
 		with httpx.Client(timeout=30.0) as client:
-			client.post('http://www.pushplus.plus/send', json=data)
+			client.post('https://www.pushplus.plus/send', json=data)
 
 	def send_serverPush(self, title: str, content: str):
 		if not self.server_push_key:
@@ -104,9 +104,9 @@ class NotificationKit:
 
 		data = {'title': title, 'message': content, 'priority': priority}
 
-		url = f'{self.gotify_url}?token={self.gotify_token}'
+		headers = {'X-Gotify-Key': self.gotify_token}
 		with httpx.Client(timeout=30.0) as client:
-			client.post(url, json=data)
+			client.post(self.gotify_url, json=data, headers=headers)
 
 	def send_telegram(self, title: str, content: str):
 		if not self.telegram_bot_token or not self.telegram_chat_id:
